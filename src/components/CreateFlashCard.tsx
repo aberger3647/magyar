@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { PageTitle } from "./PageTitle";
 import { useTheme } from "./theme-provider";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { isDemoMode } from "@/lib/demo";
 import { toast } from "sonner";
 import { Toaster } from "sonner";
 
@@ -218,9 +219,10 @@ export const CreateFlashCard = () => {
     return (
       <>
         <PageTitle title="Create Flash Cards" />
-        <p role="alert" className="max-w-md text-center text-muted-foreground">
-          Creating Flash Cards requires Supabase configuration. Add the project
-          URL and an anon or publishable key, then restart Magyar.
+        <p role={isDemoMode ? "status" : "alert"} className="max-w-md text-center text-muted-foreground">
+          {isDemoMode
+            ? "Creating flash cards is unavailable in the offline demo."
+            : "Creating Flash Cards requires Supabase configuration. Add the project URL and an anon or publishable key, then restart Magyar."}
         </p>
       </>
     );

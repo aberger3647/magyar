@@ -30,6 +30,7 @@ import { CreateFlashCard } from "./components/CreateFlashCard";
 import { NotFound } from "./components/NotFound";
 import { SearchPage } from "./components/SearchPage";
 import { SearchProvider } from "./components/SearchDialog";
+import { isDemoMode } from "./lib/demo";
 
 const SITE_NAME = "Learn Magyar Language";
 const SITE_ORIGIN = "https://magyar.alexberger.dev";
@@ -95,6 +96,12 @@ function Layout() {
         Skip to main content
       </a>
       <Nav />
+      {isDemoMode && (
+        <p className="border-b border-border bg-muted/40 px-4 py-2 text-center text-sm text-muted-foreground">
+          Offline demo · Built-in lessons, quizzes, phrases, and a sample blog post.
+          Flash cards and shared phrase editing are unavailable.
+        </p>
+      )}
       <main
         id="main-content"
         ref={mainRef}

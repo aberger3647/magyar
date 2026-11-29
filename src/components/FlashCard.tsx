@@ -6,6 +6,7 @@ import { Input } from "./ui/input";
 import { Pencil } from "lucide-react";
 import { PageTitle } from "./PageTitle";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { isDemoMode } from "@/lib/demo";
 import {
   type Card,
   createEmptyCard,
@@ -668,9 +669,10 @@ export const FlashCard = () => {
     return (
       <>
         <PageTitle title="Flash Cards" />
-        <p role="alert" className="max-w-md text-center text-muted-foreground">
-          Flash Cards require Supabase configuration. Add the project URL and
-          an anon or publishable key, then restart Magyar.
+        <p role={isDemoMode ? "status" : "alert"} className="max-w-md text-center text-muted-foreground">
+          {isDemoMode
+            ? "Flash cards are unavailable in the offline demo. Try a conjugation quiz or explore the phrasebook."
+            : "Flash Cards require Supabase configuration. Add the project URL and an anon or publishable key, then restart Magyar."}
         </p>
       </>
     );

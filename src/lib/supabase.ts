@@ -1,5 +1,6 @@
 import type { Database } from "@/types/database.types";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { isDemoMode } from "@/lib/demo";
 
 const supabaseUrl = import.meta.env?.VITE_SUPABASE_URL?.trim();
 const supabaseKey = (
@@ -12,7 +13,7 @@ type SupabaseConfiguration =
   | { kind: "missing" };
 
 const configuration: SupabaseConfiguration =
-  supabaseUrl && supabaseKey
+  !isDemoMode && supabaseUrl && supabaseKey
     ? {
         kind: "configured",
         client: createClient<Database>(supabaseUrl, supabaseKey),

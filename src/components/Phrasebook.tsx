@@ -17,6 +17,7 @@ import { isSupabaseConfigured } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 
 export const Phrasebook = () => {
+  const configured = isSupabaseConfigured();
   const [searchParams, setSearchParams] = useSearchParams();
   const filter = searchParams.get("q") ?? "";
   const [customPhrases, setCustomPhrases] = React.useState<PhrasebookEntry[]>([]);
@@ -34,7 +35,7 @@ export const Phrasebook = () => {
     let cancelled = false;
 
     const load = async () => {
-      if (!isSupabaseConfigured()) {
+      if (!configured) {
         setErrorMessage("Phrasebook sync is not configured. Built-in phrases remain available.");
         setLoadFailed(false);
         setIsLoading(false);
@@ -65,7 +66,7 @@ export const Phrasebook = () => {
     return () => {
       cancelled = true;
     };
-  }, [retryCount]);
+  }, [configured, retryCount]);
 
   const allPhrases = React.useMemo<
     { phrase: { hungarian: string; english: string }; customId?: number }[]
@@ -96,13 +97,14 @@ export const Phrasebook = () => {
     );
   }, [allPhrases, filter]);
 
-  const canSubmit = hungarian.trim().length > 0 && english.trim().length > 0;
+  const canSubmit = configured && hungarian.trim().length > 0 && english.trim().length > 0;
 
   return (
     <>
       <PageTitle title="Phrasebook" />
       <div className="md:w-2xl w-full">
         <form
+          hidden={!configured}
           className="mb-4 rounded-md border bg-card p-4"
           onSubmit={async (e) => {
             e.preventDefault();
