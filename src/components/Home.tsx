@@ -7,8 +7,10 @@ import {
   RefreshCw,
   Sunrise,
 } from "lucide-react";
-import { grammarLessons } from "./grammar/lessons";
+import { grammarLessons, nextUnfinishedLesson } from "./grammar/lessons";
 import { GrammarLessonLinks } from "./grammar/GrammarLessonLinks";
+import { LessonProgress } from "./grammar/LessonProgress";
+import { useLessonProgress } from "./grammar/useLessonProgress";
 import phrases from "@/assets/phrases.json";
 
 const practice = [
@@ -73,9 +75,14 @@ function PhraseOfTheDay() {
 }
 
 export function Home() {
-  const last = localStorage.getItem("magyar.lastLesson");
-  const resume = grammarLessons.find((item) => item.to === last);
-  const lesson = resume ?? grammarLessons[0];
+  const { last, completed } = useLessonProgress();
+  const resume = last && !completed.has(last.to) ? last : undefined;
+  const unfinished = resume ?? nextUnfinishedLesson(completed, last);
+  const lesson = unfinished ?? last ?? grammarLessons[0];
+  let action = "Start lesson";
+  if (!unfinished) action = "Revisit lesson";
+  else if (resume) action = "Continue lesson";
+  else if (completed.size) action = "Next unfinished lesson";
   const number = String(grammarLessons.indexOf(lesson) + 1).padStart(2, "0");
   const heading = "font-display text-[1.65rem] font-semibold tracking-tight";
 
@@ -100,13 +107,23 @@ export function Home() {
               ? "Learn the letters and sounds of Hungarian."
               : lesson.description}
           </p>
-          <Link
-            to={lesson.to}
-            className="mt-6 inline-flex items-center gap-3 rounded-xl bg-[#155745] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0f4235]"
-          >
-            {resume ? "Continue lesson" : "Start lesson"}
-            <ArrowRight size={17} />
-          </Link>
+          <div className="mt-5 max-w-xs">
+            <LessonProgress />
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-bold">
+            <Link
+              to={lesson.to}
+              className="inline-flex items-center gap-3 rounded-xl bg-[#155745] px-5 py-3 text-white transition-colors hover:bg-[#0f4235]"
+            >
+              {action}
+              <ArrowRight size={17} />
+            </Link>
+            {last && last !== lesson && (
+              <Link to={last.to} className="underline hover:no-underline">
+                Revisit {last.title}
+              </Link>
+            )}
+          </div>
         </div>
       </section>
       <section>

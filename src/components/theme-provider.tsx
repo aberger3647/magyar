@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { readLocalItem, writeLocalItem } from "@/lib/localStorage";
 import { ThemeProviderContext, type Theme } from "./use-theme";
 
 type ThemeProviderProps = {
@@ -22,7 +23,7 @@ function getInitialState(storageKey: string, defaultTheme: Theme): ThemeProvider
 
 function getStoredTheme(storageKey: string): Theme | null {
   if (typeof window === "undefined") return null;
-  const stored = localStorage.getItem(storageKey);
+  const stored = readLocalItem(storageKey);
   if (stored === "light" || stored === "dark" || stored === "system") return stored;
   return null;
 }
@@ -83,7 +84,7 @@ export function ThemeProvider({
 
   const setTheme = React.useCallback(
     (theme: Theme) => {
-      localStorage.setItem(storageKey, theme);
+      writeLocalItem(storageKey, theme);
       const resolved = resolveTheme(theme);
       applyTheme(resolved, true);
       setState({ theme, resolved });

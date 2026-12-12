@@ -1,11 +1,4 @@
-export type GrammarLesson = {
-  group: string;
-  title: string;
-  description: string;
-  to: string;
-};
-
-export const grammarLessons: GrammarLesson[] = [
+export const grammarLessons = [
   {
     group: "Sounds",
     title: "Alphabet",
@@ -78,4 +71,40 @@ export const grammarLessons: GrammarLesson[] = [
     description: "Special verb class with unique singular conjugation endings.",
     to: "/grammar/ik-verbs",
   },
-];
+] as const;
+
+export type GrammarLesson = (typeof grammarLessons)[number];
+
+// Decode once. Only fold ASCII lesson slugs, leaving other routes untouched.
+export function normalizeGrammarPath(pathname: string) {
+  let path: string;
+  try {
+    path = decodeURI(pathname);
+  } catch {
+    return pathname;
+  }
+  if (!/^\/grammar(?:\/[a-z-]+)?\/*$/i.test(path)) return pathname;
+  path = path.toLowerCase().replace(/\/+$/, "");
+  return path === "/grammar/phonetics" ? "/grammar/alphabet" : path;
+}
+
+export function findGrammarLesson(pathname: unknown) {
+  if (typeof pathname !== "string") return undefined;
+  const path = normalizeGrammarPath(pathname);
+  return grammarLessons.find((lesson) => lesson.to === path);
+}
+
+// Visit each other lesson once, wrapping past the end of the course.
+export function nextUnfinishedLesson(
+  completed: ReadonlySet<string>,
+  after?: GrammarLesson,
+) {
+  const start = grammarLessons.findIndex((lesson) => lesson.to === after?.to);
+  const total = grammarLessons.length;
+  for (let step = 1; step <= total; step++) {
+    const index = (start + step) % total;
+    if (index === start) break;
+    const lesson = grammarLessons[index];
+    if (!completed.has(lesson.to)) return lesson;
+  }
+}

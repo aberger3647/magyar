@@ -12,18 +12,8 @@ import { Blog } from "./components/Blog";
 import { BlogPost } from "./components/BlogPost";
 import { FlashCard } from "./components/FlashCard";
 import { Grammar } from "./components/Grammar";
-import Alphabet from "./components/grammar/Alphabet";
-import VowelHarmony from "./components/grammar/VowelHarmony";
-import PresentTense from "./components/grammar/PresentTense";
-import PastTense from "./components/grammar/PastTense";
-import FutureTense from "./components/grammar/FutureTense";
-import Numbers from "./components/grammar/Numbers";
-import TellingTime from "./components/grammar/TellingTime";
-import Possessives from "./components/grammar/Possessives";
-import Accusative from "./components/grammar/Accusative";
-import Instrumental from "./components/grammar/Instrumental";
-import Location from "./components/grammar/Location";
-import IkVerbs from "./components/grammar/IkVerbs";
+import { LessonProgressProvider } from "./components/grammar/LessonProgress";
+import { grammarLessons, normalizeGrammarPath } from "./components/grammar/lessons";
 import { Phrasebook, CreatePhrase } from "./components/Phrasebook";
 import { Erzes } from "./components/Erzes";
 import { CreateFlashCard } from "./components/CreateFlashCard";
@@ -43,19 +33,10 @@ const ROUTE_TITLES: Record<string, string> = {
   "/flash-cards": `Flash Cards · ${SITE_NAME}`,
   "/flash-cards/create": `Create Flash Cards · ${SITE_NAME}`,
   "/grammar": `Grammar · ${SITE_NAME}`,
-  "/grammar/phonetics": `Alphabet and Pronunciation · ${SITE_NAME}`,
+  ...Object.fromEntries(
+    grammarLessons.map(({ to, title }) => [to, `${title} · ${SITE_NAME}`]),
+  ),
   "/grammar/alphabet": `Alphabet and Pronunciation · ${SITE_NAME}`,
-  "/grammar/vowel-harmony": `Vowel Harmony · ${SITE_NAME}`,
-  "/grammar/present-tense": `Present Tense · ${SITE_NAME}`,
-  "/grammar/past-tense": `Past Tense · ${SITE_NAME}`,
-  "/grammar/future-tense": `Future Tense · ${SITE_NAME}`,
-  "/grammar/numbers": `Numbers · ${SITE_NAME}`,
-  "/grammar/telling-time": `Telling Time · ${SITE_NAME}`,
-  "/grammar/possessives": `Possessives · ${SITE_NAME}`,
-  "/grammar/accusative": `Accusative Case · ${SITE_NAME}`,
-  "/grammar/instrumental": `Instrumental Case · ${SITE_NAME}`,
-  "/grammar/location": `Location · ${SITE_NAME}`,
-  "/grammar/ik-verbs": `-ik Verbs · ${SITE_NAME}`,
   "/phrasebook": `Phrasebook · ${SITE_NAME}`,
   "/phrasebook/create": `Add phrase · ${SITE_NAME}`,
   "/erzes": `Érzem… · ${SITE_NAME}`,
@@ -77,12 +58,13 @@ function Layout() {
   const isFirstRender = useRef(true);
 
   useEffect(() => {
-    document.title = getRouteTitle(pathname);
+    const path = normalizeGrammarPath(pathname);
+    document.title = getRouteTitle(path);
     const canonical = document.querySelector<HTMLLinkElement>(
       'link[rel="canonical"]',
     );
     if (canonical) {
-      canonical.href = `${SITE_ORIGIN}${pathname}`;
+      canonical.href = `${SITE_ORIGIN}${path}`;
     }
     if (isFirstRender.current) {
       isFirstRender.current = false;
@@ -114,7 +96,9 @@ function Layout() {
           tabIndex={-1}
           className="flex flex-col items-center mx-auto max-w-[1140px] gap-5 outline-none"
         >
-          <Outlet />
+          <LessonProgressProvider>
+            <Outlet />
+          </LessonProgressProvider>
         </main>
       </div>
     </SearchProvider>
@@ -135,20 +119,7 @@ function App() {
               <Route path="/flash-cards" element={<FlashCard />} />
               <Route path="/flash-cards/create" element={<CreateFlashCard />} />
             </Route>
-            <Route path="/grammar" element={<Grammar />} />
-            <Route path="/grammar/phonetics" element={<Alphabet />} />
-            <Route path="/grammar/alphabet" element={<Alphabet />} />
-            <Route path="/grammar/vowel-harmony" element={<VowelHarmony />} />
-            <Route path="/grammar/present-tense" element={<PresentTense />} />
-            <Route path="/grammar/past-tense" element={<PastTense />} />
-            <Route path="/grammar/future-tense" element={<FutureTense />} />
-            <Route path="/grammar/numbers" element={<Numbers />} />
-            <Route path="/grammar/telling-time" element={<TellingTime />} />
-            <Route path="/grammar/possessives" element={<Possessives />} />
-            <Route path="/grammar/accusative" element={<Accusative />} />
-            <Route path="/grammar/instrumental" element={<Instrumental />} />
-            <Route path="/grammar/location" element={<Location />} />
-            <Route path="/grammar/ik-verbs" element={<IkVerbs />} />
+            <Route path="/grammar/*" element={<Grammar />} />
             <Route element={<StudyTabs section="Phrasebook" />}>
               <Route path="/phrasebook" element={<Phrasebook />} />
               <Route path="/phrasebook/create" element={<CreatePhrase />} />

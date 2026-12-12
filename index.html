@@ -5,7 +5,12 @@
     <script>
       (function() {
         var k = 'magyar-theme';
-        var s = localStorage.getItem(k);
+        var s;
+        try {
+          s = localStorage.getItem(k);
+        } catch {
+          // Use the system theme when browser storage is blocked.
+        }
         var dark = s === 'dark' || (s !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.add(dark ? 'dark' : 'light');
       })();

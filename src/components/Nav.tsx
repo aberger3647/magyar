@@ -19,6 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SearchTrigger } from "@/components/SearchDialog";
+import { normalizeGrammarPath } from "./grammar/lessons";
 
 const groups = [
   { label: "", links: [{ title: "Home", to: "/", icon: House }] },
@@ -52,8 +53,9 @@ function Brand() {
 
 function Navigation({ close }: { close?: () => void }) {
   const { pathname } = useLocation();
-  const path =
-    pathname.replace(/\/$/, "") === "/erzes" ? "/phrasebook" : pathname;
+  const path = pathname.replace(/\/$/, "") === "/erzes"
+    ? "/phrasebook"
+    : normalizeGrammarPath(pathname);
   return (
     <nav aria-label="Main" className="space-y-8">
       {groups.map(({ label, links }) => (

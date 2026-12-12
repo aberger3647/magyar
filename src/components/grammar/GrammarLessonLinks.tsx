@@ -1,6 +1,7 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, CircleCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { grammarLessons } from "./lessons";
+import { useLessonProgress } from "./useLessonProgress";
 
 export function GrammarLessonLinks({
   limit,
@@ -9,6 +10,7 @@ export function GrammarLessonLinks({
   limit?: number;
   topic?: string;
 }) {
+  const { completed } = useLessonProgress();
   return (
     <ol className="divide-y rounded-2xl border bg-card px-5">
       {grammarLessons.slice(0, limit).map(
@@ -23,7 +25,15 @@ export function GrammarLessonLinks({
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div className="flex-1">
-                  <div className="font-bold">{title}</div>
+                  <div className="flex flex-wrap items-center gap-x-3 font-bold">
+                    {title}
+                    {completed.has(to) && (
+                      <span className="inline-flex items-center gap-1 text-sm text-primary">
+                        <CircleCheck size={15} aria-hidden="true" />
+                        Complete
+                      </span>
+                    )}
+                  </div>
                   <p className="mt-0.5 text-sm text-muted-foreground">
                     {description}
                   </p>
