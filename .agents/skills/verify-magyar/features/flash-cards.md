@@ -14,8 +14,8 @@ Flash Cards lets a user study due cards with FSRS scheduling, undo a rating, edi
 
 ## How to get to it (user POV)
 
-- Open desktop menu `Flash Cards`, then choose `Study` or `Create`.
-- Open `Open Menu` on mobile and choose `Study Flash Cards` or `Create Flash Cards`.
+- Choose `Flash Cards` under Practice, then choose `Study` or `Create`.
+- Open `Open Menu` on mobile and choose `Flash Cards`, then `Study` or `Create`.
 - Choose the `Flash Cards` card on Home to study.
 - Open `/flash-cards` or `/flash-cards/create` directly.
 

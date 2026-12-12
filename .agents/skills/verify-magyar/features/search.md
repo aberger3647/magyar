@@ -13,8 +13,8 @@ Site search lets a user search Magyar's pages, grammar, verbs, phrases, emotions
 
 ## How to get to it (user POV)
 
-- Choose the search button in the desktop navigation or Home hero.
-- Open `Open Menu` on mobile and choose `Search` for the full page.
+- Choose the search button above the main content on desktop.
+- Use the search icon in the mobile header, enter a query and choose `View all results`.
 - Press Control-K or Command-K anywhere in the app.
 - Open `/search` directly.
 

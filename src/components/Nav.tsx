@@ -1,199 +1,155 @@
-import * as React from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { BookOpen, Menu } from "lucide-react";
-
 import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  navigationMenuTriggerStyle,
-  NavigationMenuTrigger,
-  NavigationMenuContent,
-} from "@/components/ui/navigation-menu";
-
+  BookOpen,
+  House,
+  Layers,
+  Menu,
+  MessagesSquare,
+  NotebookText,
+  PencilLine,
+} from "lucide-react";
 import {
   Sheet,
   SheetContent,
   SheetDescription,
-  SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SearchTrigger } from "@/components/SearchDialog";
-import { cn } from "@/lib/utils";
 
-const menuItems = [
-  { title: "Home", to: "/" },
-  { title: "Conjugator", to: "/conjugator" },
-  { title: "Flash Cards", to: "/flash-cards" },
-  { title: "Grammar", to: "/grammar" },
-  { title: "Phrasebook", to: "/phrasebook" },
-  { title: "Érzés", to: "/erzes" },
-  { title: "Blog", to: "/blog" },
+const groups = [
+  { label: "", links: [{ title: "Home", to: "/", icon: House }] },
+  {
+    label: "Learn",
+    links: [
+      { title: "Grammar", to: "/grammar", icon: BookOpen },
+      { title: "Phrasebook", to: "/phrasebook", icon: MessagesSquare },
+      { title: "Blog", to: "/blog", icon: NotebookText },
+    ],
+  },
+  {
+    label: "Practice",
+    links: [
+      { title: "Conjugator", to: "/conjugator", icon: PencilLine },
+      { title: "Flash Cards", to: "/flash-cards", icon: Layers },
+    ],
+  },
 ];
 
 function Brand() {
   return (
-    <Link to="/" className="flex items-center gap-2 rounded-md font-display text-2xl font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-      <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground">
-        <BookOpen className="size-5" aria-hidden="true" />
-      </span>
-      Magyar
+    <Link
+      to="/"
+      className="flex items-center gap-2 font-display text-[1.75rem] font-bold tracking-tight"
+    >
+      <img src="/tulip.svg" alt="" width="32" height="40" /> Magyar
     </Link>
   );
 }
 
-export function Nav() {
-  const [isOpen, setIsOpen] = React.useState(false);
+function Navigation({ close }: { close?: () => void }) {
   const { pathname } = useLocation();
-  const simpleLinks = menuItems.filter((link) => link.title != "Flash Cards");
-  const isLinkActive = (to: string) =>
-    to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
-
+  const path =
+    pathname.replace(/\/$/, "") === "/erzes" ? "/phrasebook" : pathname;
   return (
-    <header className="border-b border-border bg-card">
-      <div className="flex items-center justify-between px-3 py-2 lg:hidden">
-        <Sheet open={isOpen} onOpenChange={setIsOpen}>
+    <nav aria-label="Main" className="space-y-8">
+      {groups.map(({ label, links }) => (
+        <div key={label} className="space-y-1">
+          {label && (
+            <h2 className="mb-3 px-4 text-[11px] font-bold tracking-[.15em] text-muted-foreground uppercase">
+              {label}
+            </h2>
+          )}
+          {links.map(({ title, to, icon: Icon }) => (
+            <Link
+              key={to}
+              to={to}
+              onClick={close}
+              aria-current={
+                path === to || path.startsWith(to + "/") ? "page" : undefined
+              }
+              className="flex items-center gap-3.5 rounded-xl px-4 py-3 font-medium text-foreground/80 hover:bg-muted aria-[current=page]:bg-accent aria-[current=page]:font-bold aria-[current=page]:text-primary"
+            >
+              <Icon size={20} strokeWidth={1.8} />
+              {title}
+            </Link>
+          ))}
+        </div>
+      ))}
+    </nav>
+  );
+}
+
+export function Nav() {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  return (
+    <>
+      <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col overflow-auto border-r bg-card px-5 py-8 lg:flex">
+        <div className="mb-11 pl-3">
+          <Brand />
+        </div>
+        <Navigation />
+        <div className="mt-auto pt-10">
+          <div className="flex items-center gap-3 border-t px-3 pt-5 text-sm font-semibold">
+            <span className="h-4 w-6 rounded-xs bg-[linear-gradient(#cc4142_33%,white_33%_66%,#397659_66%)] ring-1 ring-border" />
+            Hungarian
+            <div className="ml-auto">
+              <ThemeToggle />
+            </div>
+          </div>
+        </div>
+      </aside>
+      <header className="-mx-4 mb-6 flex items-center justify-between border-b bg-card px-4 py-3 sm:-mx-8 lg:hidden">
+        <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon-lg" aria-label="Open Menu">
-              <Menu className="h-6 w-6" aria-hidden="true" />
+            <Button variant="ghost" size="icon" aria-label="Open Menu">
+              <Menu />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-[270px] overflow-y-auto sm:w-[300px]">
-            <SheetHeader className="flex-row items-center justify-between space-y-0 border-b border-border/60 pr-14">
-              <SheetTitle className="text-left text-base">Learn Magyar Language</SheetTitle>
-              <SheetDescription className="sr-only">
-                Site navigation links and theme settings
-              </SheetDescription>
-              <ThemeToggle />
-            </SheetHeader>
-            <nav aria-label="Mobile navigation" className="mt-4 flex flex-col gap-1 px-4 pb-6">
-              {simpleLinks.map((item) => {
-                const active = isLinkActive(item.to);
-                return (
-                  <Link
-                    key={item.title}
-                    to={item.to}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setIsOpen(false)}
-                    className={cn(
-                      "rounded-md px-3 py-2.5 text-base font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                      active && "bg-accent text-accent-foreground",
-                    )}
-                  >
-                    {item.title}
-                  </Link>
-                );
-              })}
-              <Link
-                to="/search"
-                aria-current={isLinkActive("/search") ? "page" : undefined}
-                onClick={() => setIsOpen(false)}
-                className={cn(
-                  "rounded-md px-3 py-2.5 text-base font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                  isLinkActive("/search") && "bg-accent text-accent-foreground",
-                )}
-              >
-                Search
-              </Link>
-              <Link
-                to="/flash-cards"
-                aria-current={pathname === "/flash-cards" ? "page" : undefined}
-                onClick={() => setIsOpen(false)}
-                className={cn(
-                  "rounded-md px-3 py-2.5 text-base font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                  pathname === "/flash-cards" && "bg-accent text-accent-foreground",
-                )}
-              >
-                Study Flash Cards
-              </Link>
-              <Link
-                to="/flash-cards/create"
-                aria-current={pathname === "/flash-cards/create" ? "page" : undefined}
-                onClick={() => setIsOpen(false)}
-                className={cn(
-                  "rounded-md px-3 py-2.5 text-base font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                  pathname === "/flash-cards/create" && "bg-accent text-accent-foreground",
-                )}
-              >
-                Create Flash Cards
-              </Link>
-            </nav>
+          <SheetContent side="left" className="w-72 overflow-auto p-5">
+            <SheetTitle className="mb-4 font-display text-2xl">
+              Magyar
+            </SheetTitle>
+            <SheetDescription className="sr-only">
+              Study navigation
+            </SheetDescription>
+            <Navigation close={() => setOpen(false)} />
+            <ThemeToggle />
           </SheetContent>
         </Sheet>
         <Brand />
-        <div className="flex items-center gap-1">
-          <SearchTrigger />
-          <ThemeToggle />
-        </div>
+        <SearchTrigger />
+      </header>
+      <div className="mx-auto flex w-full max-w-[1140px] items-center justify-between gap-4 lg:py-8">
+        {pathname === "/" && (
+          <h1
+            lang="hu"
+            className="flex items-start max-lg:pb-6 font-display text-4xl font-semibold tracking-tight sm:text-[2.65rem]"
+          >
+            Szia!
+            <svg
+              aria-hidden="true"
+              width="29"
+              height="30"
+              viewBox="0 0 29 30"
+              fill="none"
+              stroke="#e45d40"
+              strokeWidth="3.4"
+              strokeLinecap="round"
+            >
+              <path d="M7 11 11 2m2 14 11-7m-8 14 9 1" />
+            </svg>
+          </h1>
+        )}
+        <SearchTrigger
+          size="hero"
+          className="ml-auto hidden h-11 max-w-[365px] border-border bg-card text-sm shadow-none lg:flex"
+        />
       </div>
-
-      <div className="mx-auto hidden max-w-6xl items-center justify-between gap-4 px-4 py-4 lg:flex">
-        <Brand />
-        <div className="flex items-center gap-2">
-          <NavigationMenu viewport={false} className="mr-3">
-            <NavigationMenuList>
-              {simpleLinks.map((item) => {
-                const active = isLinkActive(item.to);
-                return (
-                  <NavigationMenuItem key={item.title}>
-                    <NavigationMenuLink
-                      asChild
-                      active={active}
-                      className={cn(navigationMenuTriggerStyle(), "bg-card", active && "bg-accent text-primary font-semibold")}
-                    >
-                      <Link
-                        to={item.to}
-                        aria-current={active ? "page" : undefined}
-                      >
-                        {item.title}
-                      </Link>
-                    </NavigationMenuLink>
-                  </NavigationMenuItem>
-                );
-              })}
-
-              <NavigationMenuItem>
-                <NavigationMenuTrigger className={cn(navigationMenuTriggerStyle(), "bg-card", isLinkActive("/flash-cards") && "bg-accent text-primary font-semibold")}>
-                  Flash Cards
-                </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid min-w-32 gap-1">
-                    <li>
-                      <NavigationMenuLink asChild active={pathname === "/flash-cards"}>
-                        <Link
-                          to="/flash-cards"
-                          aria-current={pathname === "/flash-cards" ? "page" : undefined}
-                          className="whitespace-normal text-left"
-                        >
-                          Study
-                        </Link>
-                      </NavigationMenuLink>
-                    </li>
-                    <li>
-                      <NavigationMenuLink asChild active={pathname === "/flash-cards/create"}>
-                        <Link
-                          to="/flash-cards/create"
-                          aria-current={pathname === "/flash-cards/create" ? "page" : undefined}
-                          className="whitespace-normal text-left"
-                        >
-                          Create
-                        </Link>
-                      </NavigationMenuLink>
-                    </li>
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
-          <SearchTrigger />
-          <ThemeToggle />
-        </div>
-      </div>
-    </header>
+    </>
   );
 }

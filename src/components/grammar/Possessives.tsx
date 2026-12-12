@@ -13,7 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { GrammarLessonLinks } from "./GrammarLessonLinks";
+import { LessonReader } from "./LessonReader";
 
 type PossessiveCell = {
   stem: string;
@@ -132,112 +132,107 @@ const BilingualCardHeader = ({ english, hungarian }: { english: string; hungaria
 
 const Possessives = () => {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 wrap-break-word">
-      <div className="space-y-8 md:grid md:grid-cols-[220px_minmax(0,1fr)] md:items-start md:gap-8 md:space-y-0">
-        <aside className="md:sticky md:top-6">
-          <GrammarLessonLinks compact vertical />
-        </aside>
-        <div className="min-w-0 space-y-8 sm:space-y-12">
-          {/* HEADER SECTION */}
-          <div className="space-y-2">
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Possessives</h1>
-          </div>
+    <LessonReader>
+      <div className="min-w-0 space-y-8 sm:space-y-12">
+        {/* HEADER SECTION */}
+        <div className="space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Possessives</h1>
+        </div>
 
-          {/* POSSESSION CARD */}
-          <Card>
-            <CardHeader>
-              <BilingualCardHeader english="Possessive Endings" hungarian="Birtokos ragok" />
-              <CardDescription>The English words <em>my, your, his, her,</em> etc. in Hungarian are expressed by possessive endings. For words ending in a vowel, just add the ending. For words ending in a consonant, add the ending with a linking vowel according to vowel harmony.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <aside className="mb-4 rounded-lg border bg-muted/60 p-3 text-sm">
-                <div className="mt-2 overflow-x-auto">
-                  <Table className="hidden md:table">
-                    <TableBody>
-                      {desktopEndingPairs.map(([leftIndex, rightIndex]) => {
-                        const left = possessiveEndings[leftIndex];
-                        const right = possessiveEndings[rightIndex];
+        {/* POSSESSION CARD */}
+        <Card>
+          <CardHeader>
+            <BilingualCardHeader english="Possessive Endings" hungarian="Birtokos ragok" />
+            <CardDescription>The English words <em>my, your, his, her,</em> etc. in Hungarian are expressed by possessive endings. For words ending in a vowel, just add the ending. For words ending in a consonant, add the ending with a linking vowel according to vowel harmony.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <aside className="mb-4 rounded-lg border bg-muted/60 p-3 text-sm">
+              <div className="mt-2 overflow-x-auto">
+                <Table className="hidden md:table">
+                  <TableBody>
+                    {desktopEndingPairs.map(([leftIndex, rightIndex]) => {
+                      const left = possessiveEndings[leftIndex];
+                      const right = possessiveEndings[rightIndex];
 
-                        return (
-                          <TableRow key={`${left.person}-${right.person}`}>
-                            <TableCell className="w-20 align-top font-bold">{left.person}</TableCell>
-                            <TableCell className="wrap-break-word">
-                              <span className="font-semibold">{left.boldEnding}</span>
-                              {left.otherEndings}
-                            </TableCell>
-                            <TableCell className="w-20 align-top font-bold">{right.person}</TableCell>
-                            <TableCell className="wrap-break-word">
-                              <span className="font-semibold">{right.boldEnding}</span>
-                              {right.otherEndings}
-                            </TableCell>
-                          </TableRow>
-                        );
-                      })}
-                    </TableBody>
-                  </Table>
-                </div>
-                <div className="mt-2 overflow-x-auto md:hidden">
-                  <Table>
-                    <TableBody>
-                      {possessiveEndings.map((ending) => (
-                        <TableRow key={ending.person}>
-                          <TableCell className="w-20 align-top font-bold">{ending.person}</TableCell>
+                      return (
+                        <TableRow key={`${left.person}-${right.person}`}>
+                          <TableCell className="w-20 align-top font-bold">{left.person}</TableCell>
                           <TableCell className="wrap-break-word">
-                            <span className="font-semibold">{ending.boldEnding}</span>
-                            {ending.otherEndings}
+                            <span className="font-semibold">{left.boldEnding}</span>
+                            {left.otherEndings}
+                          </TableCell>
+                          <TableCell className="w-20 align-top font-bold">{right.person}</TableCell>
+                          <TableCell className="wrap-break-word">
+                            <span className="font-semibold">{right.boldEnding}</span>
+                            {right.otherEndings}
                           </TableCell>
                         </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              </aside>
-              <div className="p-4 bg-muted rounded-lg border-l-4 border-primary">
-                <p className="text-sm wrap-break-word">
-                  If a word ends in <strong>-a</strong> or <strong>-e</strong>, these vowels must lengthen to
-                  <strong> -á</strong> and <strong> -é</strong> before you can attach any possessive ending.
-                </p>
-                <div className="mt-3 flex flex-wrap gap-3 text-sm font-mono sm:gap-8">
-                  <span>anya → any<strong>á</strong>m</span>
-                  <span>macska → macsk<strong>á</strong>m</span>
-                  <span>bögre → bögr<strong>é</strong>m</span>
-                </div>
-              </div>
-            </CardContent>
-            <CardContent className="min-w-0 px-0 sm:px-6">
-              <div className="w-full max-w-full overflow-x-auto">
-                <Table className="min-w-[760px]">
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Person</TableHead>
-                        {tableColumns.map((column) => (
-                          <TableHead key={column.key} className={column.className}>
-                            {column.label}
-                          </TableHead>
-                        ))}
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {possessiveRows.map((row) => (
-                        <TableRow key={row.person}>
-                          <TableCell className="font-bold">{row.person}</TableCell>
-                          {row.forms.map((form, index) => (
-                            <TableCell key={`${row.person}-${index}`} className={form.className}>
-                              {form.stem}
-                              <strong>{form.ending}</strong>
-                            </TableCell>
-                          ))}
-                        </TableRow>
-                      ))}
-                    </TableBody>
+                      );
+                    })}
+                  </TableBody>
                 </Table>
               </div>
-            </CardContent>
-          </Card>
+              <div className="mt-2 overflow-x-auto md:hidden">
+                <Table>
+                  <TableBody>
+                    {possessiveEndings.map((ending) => (
+                      <TableRow key={ending.person}>
+                        <TableCell className="w-20 align-top font-bold">{ending.person}</TableCell>
+                        <TableCell className="wrap-break-word">
+                          <span className="font-semibold">{ending.boldEnding}</span>
+                          {ending.otherEndings}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </aside>
+            <div className="p-4 bg-muted rounded-lg border-l-4 border-primary">
+              <p className="text-sm wrap-break-word">
+                If a word ends in <strong>-a</strong> or <strong>-e</strong>, these vowels must lengthen to
+                <strong> -á</strong> and <strong> -é</strong> before you can attach any possessive ending.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-3 text-sm font-mono sm:gap-8">
+                <span>anya → any<strong>á</strong>m</span>
+                <span>macska → macsk<strong>á</strong>m</span>
+                <span>bögre → bögr<strong>é</strong>m</span>
+              </div>
+            </div>
+          </CardContent>
+          <CardContent className="min-w-0 px-0 sm:px-6">
+            <div className="w-full max-w-full overflow-x-auto">
+              <Table className="min-w-[760px]">
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Person</TableHead>
+                      {tableColumns.map((column) => (
+                        <TableHead key={column.key} className={column.className}>
+                          {column.label}
+                        </TableHead>
+                      ))}
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {possessiveRows.map((row) => (
+                      <TableRow key={row.person}>
+                        <TableCell className="font-bold">{row.person}</TableCell>
+                        {row.forms.map((form, index) => (
+                          <TableCell key={`${row.person}-${index}`} className={form.className}>
+                            {form.stem}
+                            <strong>{form.ending}</strong>
+                          </TableCell>
+                        ))}
+                      </TableRow>
+                    ))}
+                  </TableBody>
+              </Table>
+            </div>
+          </CardContent>
+        </Card>
 
-        </div>
       </div>
-    </div>
+    </LessonReader>
   );
 };
 

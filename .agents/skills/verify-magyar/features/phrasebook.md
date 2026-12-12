@@ -29,7 +29,7 @@ Preconditions:
 - No existing custom phrase equals `Jó tesztelést!` / `Happy testing!`.
 - Explicit authorization was given to create, edit, and delete a temporary shared row.
 
-- **Add a phrase.** Fill textbox `Magyar` with `Jó tesztelést!` and textbox `English` with `Happy testing!`; choose `Add phrase`. Both fields clear and the new pair appears before the built-in phrases.
+- **Add a phrase.** Choose the `Add phrase` tab at `/phrasebook/create`. Fill textbox `Magyar` with `Jó tesztelést!` and textbox `English` with `Happy testing!`; choose `Add phrase`. The app returns to the phrase list and the new pair appears before the built-in phrases.
 - **Confirm persistence.** Reload `/phrasebook` or open it from a second browser origin. The same pair remains visible from the user-facing list.
 - **Edit the phrase.** Choose `Edit phrases`, change the English value, and choose `Save`. Reload and require the updated value.
 - **Filter in English.** Fill `Search phrases` with `Happy testing`. Only matching phrase rows remain and the URL contains `?q=Happy+testing` or its equivalent encoding.

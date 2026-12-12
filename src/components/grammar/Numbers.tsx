@@ -12,7 +12,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import type { ReactNode } from "react";
-import { GrammarLessonLinks } from "./GrammarLessonLinks";
+import { LessonReader } from "./LessonReader";
 
 type NumberRow = {
   numeral: string;
@@ -137,82 +137,77 @@ const BilingualCardHeader = ({ english, hungarian }: { english: string; hungaria
 
 const Numbers = () => {
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 wrap-break-word">
-      <div className="space-y-8 md:grid md:grid-cols-[220px_minmax(0,1fr)] md:items-start md:gap-8 md:space-y-0">
-        <aside className="md:sticky md:top-6">
-          <GrammarLessonLinks compact vertical />
-        </aside>
-        <div className="min-w-0 space-y-8 sm:space-y-12">
-          <div className="space-y-2">
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Numbers</h1>
-          </div>
-
-          <Card>
-            <CardHeader>
-              <BilingualCardHeader english="Numbers" hungarian="Számok" />
-              <CardDescription className="pt-2 text-xs sm:text-sm">
-                In Hungarian, counted nouns are not pluralized (e.g., <strong>két alma</strong>, not{" "}
-                <strong>két almák</strong>).
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="overflow-hidden rounded-lg">
-                <Table className="w-full table-fixed">
-                  <TableBody>
-                    {allNumbers.map((row, index) => (
-                      <TableRow key={row.numeral} className={index % 2 === 0 ? "bg-muted/40" : "bg-background"}>
-                        <TableCell className="w-1/2 py-2 pr-2 text-right font-semibold tabular-nums">{row.numeral}</TableCell>
-                        <TableCell className="w-1/2 py-2 pl-2 text-left">{row.hungarian}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <BilingualCardHeader english="Two" hungarian="Két/Kettő" />
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="rounded-lg border-l-4 border-primary bg-muted/40 p-4 text-sm">
-                <p>
-                  Use <strong>kettő</strong> when the noun is not there, or when you are counting “one, two,
-                  three…”.
-                </p>
-                <p>
-                  Use <strong>két</strong> before a noun.
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <h3 className="text-base font-semibold">kettő</h3>
-                <BilingualZebraRows rows={kettoRows} />
-              </div>
-
-              <div className="space-y-2">
-                <h3 className="text-base font-semibold">két</h3>
-                <BilingualZebraRows rows={ketRows} />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <BilingualCardHeader english="How Often?" hungarian="Milyen gyakran?" />
-              <CardDescription className="pt-2 text-xs sm:text-sm">
-                Use the suffixes <strong>-szer</strong>, <strong>-szor</strong>, and{" "}
-                <strong>-ször</strong> to express “times.”
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <BilingualZebraRows rows={howOftenRows} />
-            </CardContent>
-          </Card>
+    <LessonReader>
+      <div className="min-w-0 space-y-8 sm:space-y-12">
+        <div className="space-y-2">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Numbers</h1>
         </div>
+
+        <Card>
+          <CardHeader>
+            <BilingualCardHeader english="Numbers" hungarian="Számok" />
+            <CardDescription className="pt-2 text-xs sm:text-sm">
+              In Hungarian, counted nouns are not pluralized (e.g., <strong>két alma</strong>, not{" "}
+              <strong>két almák</strong>).
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-hidden rounded-lg">
+              <Table className="w-full table-fixed">
+                <TableBody>
+                  {allNumbers.map((row, index) => (
+                    <TableRow key={row.numeral} className={index % 2 === 0 ? "bg-muted/40" : "bg-background"}>
+                      <TableCell className="w-1/2 py-2 pr-2 text-right font-semibold tabular-nums">{row.numeral}</TableCell>
+                      <TableCell className="w-1/2 py-2 pl-2 text-left">{row.hungarian}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <BilingualCardHeader english="Two" hungarian="Két/Kettő" />
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="rounded-lg border-l-4 border-primary bg-muted/40 p-4 text-sm">
+              <p>
+                Use <strong>kettő</strong> when the noun is not there, or when you are counting “one, two,
+                three…”.
+              </p>
+              <p>
+                Use <strong>két</strong> before a noun.
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="text-base font-semibold">kettő</h3>
+              <BilingualZebraRows rows={kettoRows} />
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="text-base font-semibold">két</h3>
+              <BilingualZebraRows rows={ketRows} />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <BilingualCardHeader english="How Often?" hungarian="Milyen gyakran?" />
+            <CardDescription className="pt-2 text-xs sm:text-sm">
+              Use the suffixes <strong>-szer</strong>, <strong>-szor</strong>, and{" "}
+              <strong>-ször</strong> to express “times.”
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <BilingualZebraRows rows={howOftenRows} />
+          </CardContent>
+        </Card>
       </div>
-    </div>
+    </LessonReader>
   );
 };
 

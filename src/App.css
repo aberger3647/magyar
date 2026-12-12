@@ -77,8 +77,8 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.987 0.006 85);
-  --foreground: oklch(0.253 0.036 180);
+  --background: #faf9f5;
+  --foreground: #192f2a;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.253 0.036 180);
   --popover: oklch(1 0 0);
@@ -89,11 +89,11 @@
   --secondary-foreground: oklch(0.42 0.078 174);
   --muted: oklch(0.95 0.018 164);
   --muted-foreground: oklch(0.478 0.021 176);
-  --accent: oklch(0.95 0.018 164);
+  --accent: #deeee5;
   --accent-foreground: oklch(0.42 0.078 174);
   --destructive: oklch(0.577 0.245 27.325);
   --success: oklch(0.52 0.17 149.579);
-  --border: oklch(0.894 0.012 115);
+  --border: #e4e4dc;
   --input: oklch(0.645 0.025 255.508);
   --ring: oklch(0.5 0.09 175);
   --chart-1: oklch(0.646 0.222 41.116);

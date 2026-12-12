@@ -24,12 +24,13 @@ import Accusative from "./components/grammar/Accusative";
 import Instrumental from "./components/grammar/Instrumental";
 import Location from "./components/grammar/Location";
 import IkVerbs from "./components/grammar/IkVerbs";
-import { Phrasebook } from "./components/Phrasebook";
+import { Phrasebook, CreatePhrase } from "./components/Phrasebook";
 import { Erzes } from "./components/Erzes";
 import { CreateFlashCard } from "./components/CreateFlashCard";
 import { NotFound } from "./components/NotFound";
 import { SearchPage } from "./components/SearchPage";
 import { SearchProvider } from "./components/SearchDialog";
+import { StudyTabs } from "./components/StudyTabs";
 import { isDemoMode } from "./lib/demo";
 
 const SITE_NAME = "Learn Magyar Language";
@@ -56,6 +57,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/grammar/location": `Location · ${SITE_NAME}`,
   "/grammar/ik-verbs": `-ik Verbs · ${SITE_NAME}`,
   "/phrasebook": `Phrasebook · ${SITE_NAME}`,
+  "/phrasebook/create": `Add phrase · ${SITE_NAME}`,
   "/erzes": `Érzem… · ${SITE_NAME}`,
   "/blog": `Blog · ${SITE_NAME}`,
 };
@@ -63,7 +65,8 @@ const ROUTE_TITLES: Record<string, string> = {
 function getRouteTitle(pathname: string): string {
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : "/";
   if (ROUTE_TITLES[normalized]) return ROUTE_TITLES[normalized];
-  if (normalized.startsWith("/conjugator/")) return `Conjugator Quiz · ${SITE_NAME}`;
+  if (normalized.startsWith("/conjugator/"))
+    return `Conjugator Quiz · ${SITE_NAME}`;
   if (normalized.startsWith("/blog/")) return `Blog · ${SITE_NAME}`;
   return `Page not found · ${SITE_NAME}`;
 }
@@ -75,7 +78,9 @@ function Layout() {
 
   useEffect(() => {
     document.title = getRouteTitle(pathname);
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const canonical = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
     if (canonical) {
       canonical.href = `${SITE_ORIGIN}${pathname}`;
     }
@@ -95,21 +100,23 @@ function Layout() {
       >
         Skip to main content
       </a>
-      <Nav />
-      {isDemoMode && (
-        <p className="border-b border-border bg-muted/40 px-4 py-2 text-center text-sm text-muted-foreground">
-          Offline demo · Built-in lessons, quizzes, phrases, and a sample blog post.
-          Flash cards and shared phrase editing are unavailable.
-        </p>
-      )}
-      <main
-        id="main-content"
-        ref={mainRef}
-        tabIndex={-1}
-        className="flex flex-col items-center gap-4 p-4 outline-none"
-      >
-        <Outlet />
-      </main>
+      <div className="px-4 pb-12 sm:px-8 lg:ml-60 lg:px-12 xl:px-16">
+        <Nav />
+        {isDemoMode && (
+          <p className="border-b border-border bg-muted/40 px-4 py-2 text-center text-sm text-muted-foreground">
+            Offline demo · Built-in lessons, quizzes, phrases, and a sample blog
+            post. Flash cards and shared phrase editing are unavailable.
+          </p>
+        )}
+        <main
+          id="main-content"
+          ref={mainRef}
+          tabIndex={-1}
+          className="flex flex-col items-center mx-auto max-w-[1140px] gap-5 outline-none"
+        >
+          <Outlet />
+        </main>
+      </div>
     </SearchProvider>
   );
 }
@@ -122,37 +129,34 @@ function App() {
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="/search" element={<SearchPage />} />
-            <Route
-              path="/conjugator/:tense/:voice/"
-              element={<Conjugator/>}
-              />
-            <Route
-                path="/conjugator"
-              element={
-                <QuizPrefsForm/>
-              }
-            />
+            <Route path="/conjugator/:tense/:voice/" element={<Conjugator />} />
+            <Route path="/conjugator" element={<QuizPrefsForm />} />
+            <Route element={<StudyTabs section="Flash Cards" />}>
               <Route path="/flash-cards" element={<FlashCard />} />
               <Route path="/flash-cards/create" element={<CreateFlashCard />} />
-               <Route path="/grammar" element={<Grammar />} />
-               <Route path="/grammar/phonetics" element={<Alphabet />} />
-               <Route path="/grammar/alphabet" element={<Alphabet />} />
-               <Route path="/grammar/vowel-harmony" element={<VowelHarmony />} />
-               <Route path="/grammar/present-tense" element={<PresentTense />} />
-               <Route path="/grammar/past-tense" element={<PastTense />} />
-               <Route path="/grammar/future-tense" element={<FutureTense />} />
-               <Route path="/grammar/numbers" element={<Numbers />} />
-               <Route path="/grammar/telling-time" element={<TellingTime />} />
-               <Route path="/grammar/possessives" element={<Possessives />} />
-               <Route path="/grammar/accusative" element={<Accusative />} />
-               <Route path="/grammar/instrumental" element={<Instrumental />} />
-               <Route path="/grammar/location" element={<Location />} />
-               <Route path="/grammar/ik-verbs" element={<IkVerbs />} />
-                <Route path="/phrasebook" element={<Phrasebook />} />
-                <Route path="/erzes" element={<Erzes />} />
-                 <Route path="/blog" element={<Blog />} />
-                <Route path="/blog/:slug" element={<BlogPost />} />
-                 <Route path="*" element={<NotFound />} />
+            </Route>
+            <Route path="/grammar" element={<Grammar />} />
+            <Route path="/grammar/phonetics" element={<Alphabet />} />
+            <Route path="/grammar/alphabet" element={<Alphabet />} />
+            <Route path="/grammar/vowel-harmony" element={<VowelHarmony />} />
+            <Route path="/grammar/present-tense" element={<PresentTense />} />
+            <Route path="/grammar/past-tense" element={<PastTense />} />
+            <Route path="/grammar/future-tense" element={<FutureTense />} />
+            <Route path="/grammar/numbers" element={<Numbers />} />
+            <Route path="/grammar/telling-time" element={<TellingTime />} />
+            <Route path="/grammar/possessives" element={<Possessives />} />
+            <Route path="/grammar/accusative" element={<Accusative />} />
+            <Route path="/grammar/instrumental" element={<Instrumental />} />
+            <Route path="/grammar/location" element={<Location />} />
+            <Route path="/grammar/ik-verbs" element={<IkVerbs />} />
+            <Route element={<StudyTabs section="Phrasebook" />}>
+              <Route path="/phrasebook" element={<Phrasebook />} />
+              <Route path="/phrasebook/create" element={<CreatePhrase />} />
+              <Route path="/erzes" element={<Erzes />} />
+            </Route>
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </Router>

@@ -94,3 +94,8 @@ test("textMatchesQuery requires every token", () => {
     false,
   );
 });
+
+test("phrase creation and the emotions wheel remain directly searchable", () => {
+  assert.ok(searchSite("add phrase").some((item) => item.href === "/phrasebook/create"));
+  assert.ok(searchSite("emotion wheel").some((item) => item.href === "/erzes"));
+});

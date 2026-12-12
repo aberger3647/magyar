@@ -96,6 +96,11 @@ const PAGES: { title: string; subtitle: string; href: string }[] = [
     href: "/phrasebook",
   },
   {
+    title: "Add phrase",
+    subtitle: "Save a Hungarian and English pair to the phrasebook.",
+    href: "/phrasebook/create",
+  },
+  {
     title: "Érzés",
     subtitle: "Hungarian emotion wheel — find the word for how you feel.",
     href: "/erzes",
