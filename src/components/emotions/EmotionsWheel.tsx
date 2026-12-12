@@ -20,7 +20,7 @@ import {
   type EmotionsData,
 } from "@/types/emotions";
 import { cn } from "@/lib/utils";
-import { useTheme } from "@/components/theme-provider";
+import { useTheme } from "@/components/use-theme";
 
 type Ring = "core" | "secondary" | "tertiary";
 

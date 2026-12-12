@@ -25,7 +25,7 @@ Preconditions:
 - Controller doctor passes for the verification port.
 - Start at `/grammar` on a desktop viewport unless testing the compact selector.
 
-- **Inspect the index.** Require heading `Grammar`, text `Choose a lesson:`, and links including `Alphabet`, `Vowel Harmony`, `Present Tense`, `Past Tense`, `Future Tense`, `Numbers`, `Telling Time`, `Possessives`, `Accusative Case`, `Instrumental Case`, `Location`, and `-ik Verbs`.
+- **Inspect the index.** Require heading `Grammar`, text `Choose a lesson to start practicing.`, and links including `Alphabet`, `Vowel Harmony`, `Present Tense`, `Past Tense`, `Future Tense`, `Numbers`, `Telling Time`, `Possessives`, `Accusative Case`, `Instrumental Case`, `Location`, and `-ik Verbs`.
 - **Open a lesson.** Choose `Alphabet`. Require URL `/grammar/alphabet`, heading `Alphabet and Pronunciation`, and content `The Hungarian Alphabet` / `A magyar ábécé`.
 - **Desktop lesson navigation.** At desktop width, choose `Vowel Harmony` from the sidebar. Require `/grammar/vowel-harmony` and that lesson's heading before asserting success.
 - **Mobile lesson navigation.** Resize to a mobile viewport. With T3, click combobox `Select lesson`, press `Home`, press `ArrowDown` twice, then press `Enter`. With `agent-browser`, snapshot and run `select <combobox-ref> "/grammar/present-tense"`. Require `/grammar/present-tense` and the Present Tense content to update.

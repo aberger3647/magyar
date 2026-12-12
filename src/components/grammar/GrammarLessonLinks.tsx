@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { grammarLessons } from "./lessons";
@@ -77,14 +78,18 @@ export const GrammarLessonLinks = ({
   }
 
   return (
-    <div className="grid gap-3">
-      {grammarLessons.map((lesson) => (
+    <div className="grid gap-3 sm:grid-cols-2">
+      {grammarLessons.map((lesson, index) => (
         <NavLink
           key={lesson.to}
           to={lesson.to}
-          className="rounded-lg border p-4 transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+          className="grid grid-cols-[auto_1fr_auto] items-center gap-x-4 rounded-2xl border bg-card p-4 shadow-xs transition-colors hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
+          <span aria-hidden="true" className="row-span-2 grid size-10 place-items-center rounded-xl bg-accent font-semibold text-primary tabular-nums">
+            {String(index + 1).padStart(2, "0")}
+          </span>
           <h2 className="font-semibold">{lesson.title}</h2>
+          <ChevronRight aria-hidden="true" className="row-span-2 size-4 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">{lesson.description}</p>
         </NavLink>
       ))}

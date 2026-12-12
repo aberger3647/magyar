@@ -37,9 +37,11 @@ export function SearchPage() {
   const [extras, setExtras] = React.useState<SearchDocument[]>([]);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
-  React.useEffect(() => {
-    setQuery(urlQuery);
-  }, [urlQuery]);
+  const [previousUrlQuery, setPreviousUrlQuery] = React.useState(urlQuery);
+  if (previousUrlQuery !== urlQuery) {
+    setPreviousUrlQuery(urlQuery);
+    if (query.trim() !== urlQuery) setQuery(urlQuery);
+  }
 
   React.useEffect(() => {
     inputRef.current?.focus();

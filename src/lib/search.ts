@@ -371,3 +371,7 @@ export function groupSearchResults(
     }),
   );
 }
+
+export function searchResultDomId(id: string) {
+  return `search-result-${encodeURIComponent(id)}`;
+}

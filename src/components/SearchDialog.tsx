@@ -9,13 +9,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { SearchResultsList, searchResultDomId } from "@/components/SearchResults";
+import { SearchResultsList } from "@/components/SearchResults";
 import { listPosts } from "@/lib/strapi";
 import {
   blogDocuments,
   groupSearchResults,
   phraseDocuments,
   searchSite,
+  searchResultDomId,
   type RankedSearchResult,
   type SearchDocument,
 } from "@/lib/search";
@@ -51,20 +52,12 @@ async function loadBlogDocuments(): Promise<SearchDocument[]> {
   }
 }
 
-export function useSiteSearch() {
+function useSiteSearch() {
   const context = React.useContext(SearchContext);
   if (!context) {
     throw new Error("useSiteSearch must be used within SearchProvider");
   }
   return context;
-}
-
-function useIsApple() {
-  const [isApple, setIsApple] = React.useState(false);
-  React.useEffect(() => {
-    setIsApple(/Mac|iPhone|iPad/.test(navigator.platform));
-  }, []);
-  return isApple;
 }
 
 export function SearchProvider({ children }: { children: React.ReactNode }) {
@@ -86,7 +79,7 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
   return (
     <SearchContext.Provider value={value}>
       {children}
-      <SearchDialog />
+      {open && <SearchDialog />}
     </SearchContext.Provider>
   );
 }
@@ -101,9 +94,6 @@ function SearchDialog() {
 
   React.useEffect(() => {
     if (!open) return;
-    setQuery("");
-    setActiveIndex(0);
-    setExtras([]);
     let cancelled = false;
     loadCustomPhraseDocuments().then((docs) => {
       if (!cancelled) setExtras((current) => [...current, ...docs]);
@@ -126,10 +116,6 @@ function SearchDialog() {
     [query, extras],
   );
   const groups = React.useMemo(() => groupSearchResults(results), [results]);
-
-  React.useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
 
   const go = React.useCallback(
     (href: string) => {
@@ -192,7 +178,10 @@ function SearchDialog() {
           <Input
             ref={inputRef}
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActiveIndex(0);
+            }}
             placeholder="Search verbs, phrases, grammar…"
             aria-label="Search"
             aria-autocomplete="list"
@@ -247,7 +236,7 @@ export function SearchTrigger({
   size?: "nav" | "hero";
 }) {
   const { setOpen } = useSiteSearch();
-  const isApple = useIsApple();
+  const isApple = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
   const shortcut = isApple ? "⌘K" : "Ctrl K";
 
   if (size === "hero") {

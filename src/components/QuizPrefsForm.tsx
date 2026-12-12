@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { textMatchesQuery } from "@/lib/search";
 import { useForm, useStore } from "@tanstack/react-form";
 import { Checkbox } from "@/components/ui/checkbox";
 import conjugations from "../assets/conjugations.json";
@@ -7,7 +10,6 @@ import {
   FieldGroup,
   FieldLabel,
   FieldLegend,
-  FieldSeparator,
   FieldSet,
 } from "@/components/ui/field";
 import { Button } from "./ui/button";
@@ -15,7 +17,6 @@ import { useNavigate } from "react-router-dom";
 import {
   Card,
   CardHeader,
-  CardTitle,
   CardDescription,
   CardContent,
 } from "./ui/card";
@@ -47,6 +48,10 @@ const isQuizPreferences = (value: unknown): value is QuizPreferences => {
 export const QuizPrefsForm = () => {
   const navigate = useNavigate();
   const allWords = conjugations.map((conjugation) => conjugation.lemma);
+  const [filter, setFilter] = useState("");
+  const visibleWords = filter.trim()
+    ? allWords.filter((word) => textMatchesQuery([word], filter))
+    : allWords;
   const [selectedWords, setSelectedWords] = useLocalStorage<string[]>(
     "quizWords",
     allWords
@@ -111,17 +116,15 @@ export const QuizPrefsForm = () => {
   return (
     <>
       <PageTitle title="Conjugator Quiz" />
-      <Card className="w-full sm:max-w-md">
+      <Card className="w-full max-w-2xl gap-5 rounded-2xl">
         <CardHeader>
-          <CardTitle>Choose Quiz Preferences</CardTitle>
           <CardDescription>
-            Choose a tense and voice, then use your word bank or get one random
-            word.
+            Choose a tense and voice, then select verbs or try a random word.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form
-            className="flex flex-col items-center justify-center w-full max-w-md gap-4"
+            className="flex flex-col items-center justify-center w-full gap-5"
             onSubmit={(e) => {
               e.preventDefault();
               form.setErrorMap({
@@ -133,16 +136,16 @@ export const QuizPrefsForm = () => {
               form.handleSubmit();
             }}
           >
-            <FieldGroup>
+            <FieldGroup className="grid grid-cols-2 gap-5">
               <FieldSet>
                 <FieldLegend variant="label">Tense</FieldLegend>
                 <FieldGroup className="gap-2">
                   <FormField
                     name="tense"
                     children={(field) => (
-                      <div className="flex flex-col gap-2">
+                      <div className="grid gap-2 sm:grid-cols-2">
                         {(["present", "past"] as const).map((option) => (
-                          <Field key={option} orientation="horizontal" className="min-h-7">
+                          <Field key={option} orientation="horizontal" className="gap-2 rounded-lg border px-2 has-checked:border-primary has-checked:bg-accent sm:px-3">
                             <input
                               type="radio"
                               id={`tense-${option}`}
@@ -161,7 +164,7 @@ export const QuizPrefsForm = () => {
                             />
                             <FieldLabel
                               htmlFor={`tense-${option}`}
-                              className="cursor-pointer py-1 font-normal capitalize"
+                              className="cursor-pointer py-2.5 font-medium capitalize"
                             >
                               {option}
                             </FieldLabel>
@@ -172,7 +175,6 @@ export const QuizPrefsForm = () => {
                   />
                 </FieldGroup>
               </FieldSet>
-              <FieldSeparator />
               <FieldGroup>
                 <FieldSet>
                   <FieldLegend variant="label">Voice</FieldLegend>
@@ -180,9 +182,9 @@ export const QuizPrefsForm = () => {
                     <FormField
                       name="voice"
                       children={(field) => (
-                        <div className="flex flex-col gap-2">
+                        <div className="grid gap-2 sm:grid-cols-2">
                           {(["indefinite", "definite"] as const).map((option) => (
-                            <Field key={option} orientation="horizontal" className="min-h-7">
+                            <Field key={option} orientation="horizontal" className="gap-2 rounded-lg border px-2 has-checked:border-primary has-checked:bg-accent sm:px-3">
                               <input
                                 type="radio"
                                 id={`voice-${option}`}
@@ -201,7 +203,7 @@ export const QuizPrefsForm = () => {
                               />
                               <FieldLabel
                                 htmlFor={`voice-${option}`}
-                                className="cursor-pointer py-1 font-normal capitalize"
+                                className="cursor-pointer py-2.5 font-medium capitalize"
                               >
                                 {option}
                               </FieldLabel>
@@ -213,11 +215,10 @@ export const QuizPrefsForm = () => {
                   </FieldGroup>
                 </FieldSet>
               </FieldGroup>
-              <FieldSeparator />
-              <FieldSet className="w-full">
+              <FieldSet className="col-span-2 w-full gap-3 border-t pt-3">
                 <FieldLegend variant="label">Words</FieldLegend>
-                <div className="mb-2 flex items-center justify-between text-sm">
-                  <span className="tabular-nums">{availableSelectedCount} selected</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <span aria-live="polite" className="font-semibold text-primary tabular-nums">{availableSelectedCount} selected</span>
                   <div className="flex gap-2">
                     <Button
                       type="button"
@@ -237,14 +238,29 @@ export const QuizPrefsForm = () => {
                     </Button>
                   </div>
                 </div>
-                <div className="max-h-48 space-y-1 overflow-y-auto overscroll-contain rounded-md border border-input p-3">
-                  {allWords.map((word) => {
+                <Input
+                  type="search"
+                  aria-label="Filter verbs"
+                  placeholder="Filter verbs…"
+                  value={filter}
+                  onChange={(event) => setFilter(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") event.preventDefault();
+                  }}
+                />
+                <div className="grid max-h-48 grid-cols-2 gap-x-2 overflow-y-auto overscroll-contain rounded-lg border p-2 sm:grid-cols-3">
+                  {visibleWords.length === 0 && (
+                    <p role="status" className="col-span-full p-2 text-sm text-muted-foreground">
+                      No matching verbs.
+                    </p>
+                  )}
+                  {visibleWords.map((word) => {
                     const unavailable = unavailableWords.has(word);
                     return (
                       <Field
                         key={word}
                         orientation="horizontal"
-                        className={unavailable ? "min-h-7 opacity-50" : "min-h-7"}
+                        className="gap-2 rounded-md px-1 hover:bg-muted has-disabled:opacity-50"
                       >
                         <Checkbox
                           id={`word-${word}`}
@@ -256,7 +272,7 @@ export const QuizPrefsForm = () => {
                         />
                         <FieldLabel
                           htmlFor={`word-${word}`}
-                          className="cursor-pointer py-0.5 font-normal"
+                          className="cursor-pointer flex-wrap gap-1 py-2 font-normal [overflow-wrap:anywhere]"
                         >
                           <span lang="hu">{word}</span>
                           {unavailable && " (no definite form)"}
@@ -272,7 +288,7 @@ export const QuizPrefsForm = () => {
                 )}
               </FieldSet>
             </FieldGroup>
-            <div className="mt-4 flex flex-wrap justify-center gap-3">
+            <div className="flex w-full flex-wrap gap-3 [&_button]:h-11 [&_button]:flex-1">
               <Button
                 disabled={availableSelectedCount === 0}
                 aria-describedby={

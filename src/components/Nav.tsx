@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu } from "lucide-react";
+import { BookOpen, Menu } from "lucide-react";
 
 import {
   NavigationMenu,
@@ -36,6 +36,17 @@ const menuItems = [
   { title: "Blog", to: "/blog" },
 ];
 
+function Brand() {
+  return (
+    <Link to="/" className="flex items-center gap-2 rounded-md font-display text-2xl font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+      <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground">
+        <BookOpen className="size-5" aria-hidden="true" />
+      </span>
+      Magyar
+    </Link>
+  );
+}
+
 export function Nav() {
   const [isOpen, setIsOpen] = React.useState(false);
   const { pathname } = useLocation();
@@ -44,7 +55,7 @@ export function Nav() {
     to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
 
   return (
-    <header className="border-b border-border/60 bg-background">
+    <header className="border-b border-border bg-card">
       <div className="flex items-center justify-between px-3 py-2 lg:hidden">
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
@@ -114,27 +125,17 @@ export function Nav() {
             </nav>
           </SheetContent>
         </Sheet>
-        <Link
-          to="/"
-          className="rounded-md px-2 py-1 text-base font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:text-lg"
-        >
-          Learn Magyar Language
-        </Link>
+        <Brand />
         <div className="flex items-center gap-1">
           <SearchTrigger />
           <ThemeToggle />
         </div>
       </div>
 
-      <div className="hidden items-center justify-between gap-4 px-4 py-2 lg:flex">
-        <Link
-          to="/"
-          className="shrink-0 whitespace-nowrap rounded-md text-xl font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none xl:text-2xl"
-        >
-          Learn Magyar Language
-        </Link>
+      <div className="mx-auto hidden max-w-6xl items-center justify-between gap-4 px-4 py-4 lg:flex">
+        <Brand />
         <div className="flex items-center gap-2">
-          <NavigationMenu viewport={false}>
+          <NavigationMenu viewport={false} className="mr-3">
             <NavigationMenuList>
               {simpleLinks.map((item) => {
                 const active = isLinkActive(item.to);
@@ -143,7 +144,7 @@ export function Nav() {
                     <NavigationMenuLink
                       asChild
                       active={active}
-                      className={navigationMenuTriggerStyle()}
+                      className={cn(navigationMenuTriggerStyle(), "bg-card", active && "bg-accent text-primary font-semibold")}
                     >
                       <Link
                         to={item.to}
@@ -157,7 +158,7 @@ export function Nav() {
               })}
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger className={navigationMenuTriggerStyle()}>
+                <NavigationMenuTrigger className={cn(navigationMenuTriggerStyle(), "bg-card", isLinkActive("/flash-cards") && "bg-accent text-primary font-semibold")}>
                   Flash Cards
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>

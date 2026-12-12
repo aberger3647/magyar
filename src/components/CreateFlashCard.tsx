@@ -5,7 +5,7 @@ import { useForm } from "@tanstack/react-form";
 import { Button } from "./ui/button";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PageTitle } from "./PageTitle";
-import { useTheme } from "./theme-provider";
+import { useTheme } from "./use-theme";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
 import { isDemoMode } from "@/lib/demo";
 import { toast } from "sonner";

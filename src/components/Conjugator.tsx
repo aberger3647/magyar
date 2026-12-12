@@ -22,7 +22,7 @@ import { CircleCheck, CircleX } from "lucide-react";
 import { setRandomWord } from "../lib/setRandomWord";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocalStorage } from "@/lib/useLocalStorage";
-import { useTheme } from "./theme-provider";
+import { useTheme } from "./use-theme";
 import { AccentedLetters } from "./AccentedLetters";
 import {
   hasConjugationForm,
@@ -237,7 +237,7 @@ export const Conjugator = () => {
             </Button>
           </CardHeader>
         </Card>
-        <Toaster theme={resolved} />
+        <Toaster theme={resolved} position="top-center" />
       </>
     );
   }
@@ -351,7 +351,7 @@ export const Conjugator = () => {
               form.handleSubmit();
             }}
           >
-            <FieldGroup>
+            <FieldGroup className="gap-5">
               {PRONOUN_KEYS.map((pronoun: PronounKey) => {
                 return (
                   <FormField
@@ -476,7 +476,7 @@ export const Conjugator = () => {
           </form>
         </CardContent>
       </Card>
-      <Toaster theme={resolved} />
+      <Toaster theme={resolved} position="top-center" />
     </>
   );
 };

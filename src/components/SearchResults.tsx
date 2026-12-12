@@ -10,15 +10,12 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { searchResultDomId } from "@/lib/search";
 import type {
   GroupedSearchResults,
   RankedSearchResult,
   SearchCategory,
 } from "@/lib/search";
-
-export function searchResultDomId(id: string) {
-  return `search-result-${encodeURIComponent(id)}`;
-}
 
 const CATEGORY_ICONS: Record<
   SearchCategory,

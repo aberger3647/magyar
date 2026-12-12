@@ -1,6 +1,6 @@
 import * as React from "react";
 
-type Theme = "light" | "dark" | "system";
+import { ThemeProviderContext, type Theme } from "./use-theme";
 
 type ThemeProviderProps = {
   children: React.ReactNode;
@@ -36,7 +36,7 @@ function resolveTheme(theme: Theme): "light" | "dark" {
 
 const THEME_COLORS: Record<"light" | "dark", string> = {
   light: "#ffffff",
-  dark: "#181b23",
+  dark: "#192926",
 };
 
 function syncThemeColorMeta(resolved: "light" | "dark") {
@@ -68,12 +68,6 @@ function applyTheme(resolved: "light" | "dark", suppressTransitions = false) {
   }
 }
 
-const ThemeProviderContext = React.createContext<{
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-  resolved: "light" | "dark";
-} | null>(null);
-
 export function ThemeProvider({
   children,
   defaultTheme = "system",
@@ -82,12 +76,6 @@ export function ThemeProvider({
   const [state, setState] = React.useState<ThemeProviderState>(() =>
     getInitialState(storageKey, defaultTheme)
   );
-
-  React.useEffect(() => {
-    const next = getInitialState(storageKey, defaultTheme);
-    setState(next);
-    applyTheme(next.resolved);
-  }, [defaultTheme, storageKey]);
 
   React.useEffect(() => {
     applyTheme(state.resolved);
@@ -124,10 +112,4 @@ export function ThemeProvider({
       {children}
     </ThemeProviderContext.Provider>
   );
-}
-
-export function useTheme() {
-  const ctx = React.useContext(ThemeProviderContext);
-  if (!ctx) throw new Error("useTheme must be used within a ThemeProvider");
-  return ctx;
 }

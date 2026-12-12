@@ -11,7 +11,7 @@ export const AccentedLetters = ({
     <div
       role="group"
       aria-label="Insert accented letters"
-      className="mb-4 flex flex-wrap justify-center gap-1.5"
+      className="mb-4 grid grid-cols-9 gap-0.5 sm:gap-1.5"
     >
       {chars.map((char) => (
         <Button
@@ -20,7 +20,7 @@ export const AccentedLetters = ({
           size="sm"
           key={char}
           lang="hu"
-          className="min-w-8 px-2"
+          className="h-9 min-w-0 px-0"
           onClick={() => handleCharInsert(char)}
         >
           {char}
